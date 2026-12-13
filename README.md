@@ -5,6 +5,8 @@
 > 从嘉立创EDA `.eprj3` 工程提取「板级契约」，审计现有嵌入式固件中的 GPIO / 总线 / 地址 / 启动脚错误，并作为 CI 门禁阻止“固件接错板子”。
 >
 > 参赛话题：`#嘉立创EDA AI生态热身赛` ｜ AI Agent 赛道（Agent Skill + CLI Workflow）
+>
+> 本项目于赛事期间立项，Git 提交与开发记录见 [docs/development-log.md](docs/development-log.md)。
 
 ---
 
@@ -220,6 +222,8 @@ python -m boardpact probe demo/board/prompt-badge-4layer \
 
 ![BoardPact 审计报告预览](docs/report-preview.png)
 
+演示视频脚本与分镜见 [docs/demo-video.md](docs/demo-video.md)。
+
 ### 在 CI 中接入
 
 ```yaml
@@ -291,15 +295,34 @@ boardpact/
 └── pyproject.toml
 ```
 
-## 9. 测试
+## 9. 目标验收表
+
+> 对应赛事要求：真实接入嘉立创EDA工程、实际可用、可复现、至少 3 个可运行测试案例。完整说明见 [docs/acceptance.md](docs/acceptance.md)。
+
+| 编号 | 验收目标 | 命令 | 预期结果 | 状态 |
+|---|---|---|---|---|
+| TC-01 | 真实 `.eprj3` 接入：官方 CLI 无头打开工程并导出网表 | `python -m boardpact contract demo/board/prompt-badge-4layer -o .boardpact/contract.json` | MCU `CH32V203C8T6`、294 器件、74 网络、3 总线 | ✅ 实测通过 |
+| TC-02 | 带错固件审计 | `python -m boardpact check --contract demo/badge.contract.json --firmware demo/badge-firmware` | 7 errors / 1 warning，退出码 1 | ✅ 实测通过 |
+| TC-03 | 修复版回归 | `python -m boardpact check --contract demo/badge.contract.json --firmware demo/badge-firmware-fixed` | 0 errors / 0 warnings，退出码 0 | ✅ 实测通过 |
+| TC-04 | 改版影响分析 | `python tests/cases/tc04_revision_diff.py` | 找到 `PA0: KEY -> KEY2` 及受影响固件行 | ✅ 实测通过 |
+| TC-05 | MCP 协议 | `python tests/cases/tc05_mcp_protocol.py` | 发现 3 个 MCP 工具 | ✅ 实测通过 |
+
+一键运行全部验收：
+
+```bash
+python tests/cases/run_all.py
+# 预期：5/5 acceptance cases passed
+```
+
+## 10. 测试
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-测试覆盖：契约提取、MCU 识别、总线/地址推断、固件扫描（CH32/ESP32 风格）、规则命中、修复后清零、改版 diff。
+测试覆盖：契约提取、MCU 识别、总线/地址推断、固件扫描（CH32/ESP32/STM32 寄存器/`.ioc`）、规则命中、修复后清零、改版 diff、MCP 协议。
 
-## 10. 扩展 MCU 规则
+## 11. 扩展 MCU 规则
 
 编辑 `boardpact/data/mcus.json`，增加：
 
@@ -319,7 +342,7 @@ python -m unittest discover -s tests -v
 
 然后在固件工程中运行 `boardpact check`，规则即可生效。没有规则库的 MCU 仍可做引脚存在性、网络角色、总线/地址检查（降级为 generic family）。
 
-## 11. 已知限制
+## 12. 已知限制
 
 - 静态源码分析，不替代编译器、链接器、DRC 或数据手册复核；
 - I2C 地址来自器件型号知识库/默认值，ADDR 引脚改接时需人工确认；
@@ -327,7 +350,7 @@ python -m unittest discover -s tests -v
 - 固件扫描是规则+正则驱动，复杂宏展开/模板元编程可能漏报；报告中的 `info` 级提示请结合代码确认；
 - 目前重点覆盖 CH32V203 / STM32F103 / ESP32 / ESP32-S3 / RP2040，其他 MCU 走 generic 规则。
 
-## 12. 致谢
+## 13. 致谢
 
 - 嘉立创EDA / EasyEDA 官方 CLI 与 `.eprj3` 文档：`easyeda/easyeda-client-cli`、`easyeda/easyeda-eprj3-format`
 - 演示板工程来自官方 AI 设计案例：`easyeda/using-easyeda-cli-to-design-pcb-with-ai`（仅用于演示，版权归原作者）
