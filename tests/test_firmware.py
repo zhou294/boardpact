@@ -72,6 +72,17 @@ void app_main(void) {
             self.assertEqual([a.address for a in scan.addresses], [0x3C])
 
 
+    def test_bare_metal_stm32_gpio(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "hal.c").write_text(
+                "void f(void) { GPIOC_BRR = (1u << 13); PCout(13); }\n",
+                encoding="utf-8",
+            )
+            scan = scan_firmware(root, family="stm32f1")
+            pins = {p.pin for p in scan.pins}
+            self.assertIn("PC13", pins)
+
     def test_stm32cubemx_ioc(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

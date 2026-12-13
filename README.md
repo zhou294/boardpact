@@ -287,7 +287,7 @@ boardpact/
 │   └── data/mcus.json  # MCU 规则库（可扩展）
 ├── skills/boardpact/SKILL.md   # Agent Skill
 ├── demo/               # 真实工程 + 预埋错误固件 + 修复对照
-├── tests/              # unittest（10 项，离线可跑）
+├── tests/              # unittest（11 项，离线可跑）
 └── pyproject.toml
 ```
 

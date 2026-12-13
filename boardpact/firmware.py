@@ -39,6 +39,14 @@ IGNORE_DIRS = {
     "third-party",
     "vendor",
     "external",
+    "libraries",
+    "cmsis",
+    "stm32f10x_fwlib",
+    "firmware_lib",
+    "hal_driver",
+    "drivers",
+    "middlewares",
+    "startup",
 }
 
 
@@ -518,6 +526,22 @@ class FirmwareScanner:
         for m in re.finditer(r"\.pin_bit_mask\s*=\s*\(?\s*1\s*(?:ULL|UL|U|L)?\s*<<\s*(\d+)", text):
             self._add_pin(f"GPIO{m.group(1)}", role="generic", rel=rel, line=line_of(m.start()), evidence=call_line(m.start()), source="idf-mask")
 
+        # Bare-metal STM32 bit-band / register idioms
+        # PCout(13), PAin(0), PBin(7), ...
+        for m in re.finditer(r"P([A-K])(in|out)\s*\(\s*(\d+)\s*\)", text, re.I):
+            pin = f"P{m.group(1).upper()}{m.group(3)}"
+            direction = "output" if m.group(2).lower() == "out" else "input"
+            self._add_pin(pin, role="generic", direction=direction, rel=rel, line=line_of(m.start()), evidence=call_line(m.start()), source="bitband-macro")
+        # GPIOC_BRR = (1u << 13), GPIOC->BSRR = (1u << 13), ...
+        for m in re.finditer(r"GPIO([A-K])_(BSRR|BRR|ODR|IDR)\s*=\s*\(?\s*1\s*(?:u|U|ul|UL)?\s*<<\s*(\d+)", text):
+            pin = f"P{m.group(1).upper()}{m.group(3)}"
+            direction = "input" if m.group(2).upper() == "IDR" else "output"
+            self._add_pin(pin, role="generic", direction=direction, rel=rel, line=line_of(m.start()), evidence=call_line(m.start()), source="gpio-register")
+        for m in re.finditer(r"GPIO([A-K])\s*->\s*(BSRR|BRR|ODR|IDR)\s*=\s*\(?\s*1\s*(?:u|U|ul|UL)?\s*<<\s*(\d+)", text):
+            pin = f"P{m.group(1).upper()}{m.group(3)}"
+            direction = "input" if m.group(2).upper() == "IDR" else "output"
+            self._add_pin(pin, role="generic", direction=direction, rel=rel, line=line_of(m.start()), evidence=call_line(m.start()), source="gpio-register-arrow")
+
         # Structured bus pins
         bus_fields = {
             "sda_io_num": "i2c_sda",
@@ -603,15 +627,20 @@ class FirmwareScanner:
             # `ADDR << 1` is the common 8-bit wire form of a 7-bit address;
             # the macro itself already carries the 7-bit value.
             pass
-        elif value > 0x7F and value % 2 == 0:
-            value = value >> 1  # 8-bit address literal written without shift
+        elif value % 2 == 0 and value >= 0x78:
+            # Common 8-bit I2C address notation (0x78 = 0x3C << 1).
+            value = value >> 1
         if 0 <= value <= 0x7F:
             return value
         return None
 
     def _address_macros(self) -> None:
+        device_tokens = ("I2C", "OLED", "SSD", "HT16K33", "BME", "MPU", "SHT", "AHT", "LSM", "TMP", "INA", "ADS")
         for name, macro in self.macros.items():
-            if "ADDR" not in name.upper() and "ADDRESS" not in name.upper():
+            upper = name.upper()
+            if "ADDR" not in upper and "ADDRESS" not in upper:
+                continue
+            if not any(token in upper for token in device_tokens):
                 continue
             value = self._resolve_macro_value(name)
             if value is None:
