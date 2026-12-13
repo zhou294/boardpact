@@ -11,6 +11,8 @@
 | `badge-firmware-fixed/` | 修复后的对照固件 |
 | `badge.contract.json` | 由官方 CLI 从上述 `.eprj3` 工程真实提取的板级契约 |
 | `run_demo.sh` / `run_demo.ps1` | 一键运行脚本 |
+| `record_demo.ps1` | 录屏演示用脚本（真实执行所有命令） |
+| `boardpact-demo.mp4` | 约 72 秒的真实运行录屏（终端 + 报告预览） |
 
 ## 运行
 
