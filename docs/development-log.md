@@ -4,6 +4,8 @@
 
 ## 提交记录
 
+- 2026-12-13 21:58:47 +0800  72c6875  docs: align competition copy with acceptance cases
+- 2026-12-13 21:57:59 +0800  cd929de  docs: refresh development log
 - 2026-12-13 21:57:50 +0800  d8d8b93  docs: add target acceptance table, runnable cases and video script
 - 2026-12-13 21:49:19 +0800  db72578  feat: recognize bare-metal STM32 GPIO idioms and filter vendor headers
 - 2026-12-13 21:38:36 +0800  7124317  feat: import legacy epro2 packages and improve board inference
