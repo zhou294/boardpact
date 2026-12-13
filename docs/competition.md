@@ -9,7 +9,7 @@
 | 作品形态 | Agent Skill + CLI Workflow |
 | 参赛话题 | `#嘉立创EDA AI生态热身赛` |
 | 一句话介绍 | 从 `.eprj3` 提取板级契约，审计现有嵌入式固件中的 GPIO/总线/地址/启动脚错误，并作为 CI 门禁阻止“固件接错板子”。 |
-| 开源仓库 | 待填写 |
+| 开源仓库 | https://github.com/gopsc/boardpact |
 | 演示视频 | 待录制 |
 | 是否使用多模型 | 核心规则引擎为确定性实现，不依赖模型；可作为任意 AI 编程助手的 Skill 使用 |
 | 可运行测试 | `python tests/cases/run_all.py`（5/5），详见 `docs/acceptance.md` |
