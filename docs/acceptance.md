@@ -34,7 +34,6 @@ python tests/cases/run_all.py
 
 - `demo/board/prompt-badge-4layer`：嘉立创EDA官方 AI 设计案例的 32×8 LED 徽章工程，294 个器件，真实 `.eprj3` 文件夹工程，不是预设 JSON。
 - 契约提取通过官方 CLI 的 `SCH_Netlist.getNetlist('JLCEDA')` 完成；`demo/badge.contract.json` 是真实运行产物，可用于无 EDA 环境的 `check` 回归。
-- 另附 `real-board-audit`（本机工作目录）记录用户自己的 `ProPrj_stm32学习板` 的 `.epro2` 转换与真实固件审计结果，不放入公开仓库，避免泄露个人工程。
 
 ## 测试分层
 
