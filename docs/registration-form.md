@@ -49,6 +49,6 @@ OpenAI
 
 ## 提交后待补
 
-- GitHub 仓库：`https://github.com/gopsc/boardpact`
+- GitHub 仓库：`https://github.com/zhou294/boardpact`
 - 演示视频：录制后填入 B 站/腾讯视频链接
 - 项目 ZIP：`boardpact-submission.zip`
