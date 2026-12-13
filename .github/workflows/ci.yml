@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Offline demo audit (contract fixture, no EDA client)
+        run: |
+          python -m boardpact check --contract demo/badge.contract.json --firmware demo/badge-firmware --format json -o demo-report.json --fail-on none
+          python -m boardpact check --contract demo/badge.contract.json --firmware demo/badge-firmware-fixed --fail-on error
