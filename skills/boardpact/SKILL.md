@@ -146,6 +146,6 @@ boardpact diff --old old.contract.json --new new.contract.json --firmware <firmw
 ## 限制
 
 - 只做静态分析，不替代编译、DRC、数据手册；
-- 只支持 `.eprj3` 文件夹工程；`.epro2` 请先让用户在嘉立创EDA中另存为 `.eprj3`；
+- 优先使用 `.eprj3` 文件夹工程；旧的 `.epro2` 可尝试 `boardpact import-epro2 <file> -o <dir>.eprj3`（实验性）；
 - I2C 地址来自器件型号默认值，ADDR 引脚改接时需人工确认；
 - 复杂宏/模板代码可能漏报，报告中的 `info` 提示需结合源码判断。

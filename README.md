@@ -64,6 +64,13 @@ boardpact contract demo/board/prompt-badge-4layer -o .boardpact/contract.json
 boardpact contract --netlist badge.netlist.json -o .boardpact/contract.json
 ```
 
+旧的 `.epro2` / `.epru` 打包工程可先用实验性转换器展开为 `.eprj3`：
+
+```bash
+boardpact import-epro2 ProPrj_stm32学习板.epro2 -o stm32_board.eprj3
+boardpact contract stm32_board.eprj3 -o stm32_board.contract.json
+```
+
 ### 4.2 审计现有固件
 
 ```bash
@@ -316,7 +323,7 @@ python -m unittest discover -s tests -v
 
 - 静态源码分析，不替代编译器、链接器、DRC 或数据手册复核；
 - I2C 地址来自器件型号知识库/默认值，ADDR 引脚改接时需人工确认；
-- `.epro2`/`.epru` 打包工程需先在嘉立创EDA中另存为 `.eprj3`（官方 CLI 的文件夹工程路径）；
+- `.epro2`/`.epru` 打包工程可用 `boardpact import-epro2` 转换为 `.eprj3`（实验性，复杂多板工程建议先在嘉立创EDA中另存为 `.eprj3`）；
 - 固件扫描是规则+正则驱动，复杂宏展开/模板元编程可能漏报；报告中的 `info` 级提示请结合代码确认；
 - 目前重点覆盖 CH32V203 / STM32F103 / ESP32 / ESP32-S3 / RP2040，其他 MCU 走 generic 规则。
 

@@ -212,6 +212,23 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_epro2(args: argparse.Namespace) -> int:
+    from .epro2 import convert_epro2
+    src = Path(args.source)
+    if not src.exists():
+        print(f"错误：文件不存在：{src}", file=sys.stderr)
+        return 2
+    out = Path(args.out) if args.out else src.with_suffix("").with_suffix(".eprj3")
+    try:
+        project = convert_epro2(src, out)
+    except Exception as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 2
+    print(f"已转换：{project}")
+    print("下一步：boardpact contract", project)
+    return 0
+
+
 def cmd_mcp(args: argparse.Namespace) -> int:
     from .mcp_server import serve
     return serve()
@@ -314,6 +331,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("inspect", help="查看板级契约内容（引脚/总线/外设）")
     p.add_argument("--contract", required=True)
     p.set_defaults(func=cmd_inspect)
+
+    # import-epro2
+    p = sub.add_parser("import-epro2", help="将 .epro2/.epru 打包工程转换为 .eprj3 文件夹工程（实验性）")
+    p.add_argument("source", help=".epro2 或 .epru 文件")
+    p.add_argument("-o", "--out", help="输出目录（默认与源文件同名 .eprj3）")
+    p.set_defaults(func=cmd_import_epro2)
 
     # mcp
     p = sub.add_parser("mcp", help="启动 MCP stdio 服务（供 AI 客户端调用）")
