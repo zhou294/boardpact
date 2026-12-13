@@ -1,5 +1,9 @@
 # 嘉立创EDA 热身赛报名立项 — 填写内容
 
+官方活动页：https://oshwhub.com/activities/ai-hardware-tool-ecosystem
+
+报名入口：页面上的“报名立项”按钮（需登录嘉立创账号）。
+
 ## 参赛赛道
 
 **AI Agent 赛道（Agent / Skill / Workflow）**
