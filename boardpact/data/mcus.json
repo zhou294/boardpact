@@ -1,0 +1,110 @@
+{
+  "CH32V203C8T6": {
+    "family": "ch32v",
+    "match": ["CH32V203"],
+    "display": "CH32V203C8T6 (RISC-V, LQFP48)",
+    "documentation": "WCH CH32V203 datasheet",
+    "reserved": {
+      "PA13": "SWDIO 调试接口，复位后由调试器使用，不能作普通 GPIO",
+      "PA14": "SWCLK 调试接口，复位后由调试器使用，不能作普通 GPIO",
+      "NRST": "硬件复位脚，只能接复位电路",
+      "BOOT0": "BOOT0 启动模式选择脚（专用输入），不是普通 GPIO"
+    },
+    "strapping": {
+      "BOOT0": "上电时采样，决定从 Flash / System memory 启动",
+      "PB2": "BOOT1 启动模式配置脚，上电时采样"
+    },
+    "input_only": [],
+    "flash": [],
+    "adc2": [],
+    "notes": "CH32V203 的 PA13/PA14 复用 SWD；PB2 为 BOOT1。"
+  },
+  "STM32F103C8T6": {
+    "family": "stm32f1",
+    "match": ["STM32F103"],
+    "display": "STM32F103C8T6 (Cortex-M3, LQFP48)",
+    "documentation": "ST STM32F103x8/xB datasheet",
+    "reserved": {
+      "PA13": "SWDIO 调试接口，不能作普通 GPIO",
+      "PA14": "SWCLK 调试接口，不能作普通 GPIO",
+      "NRST": "硬件复位脚",
+      "BOOT0": "BOOT0 启动模式选择脚（专用输入）"
+    },
+    "strapping": {
+      "BOOT0": "上电时采样启动模式",
+      "PB2": "BOOT1 启动模式配置脚，上电时采样"
+    },
+    "input_only": [],
+    "flash": [],
+    "adc2": [],
+    "notes": "STM32F103C8T6 的 PA13/PA14 为 SWD；PC13/14/15 驱动能力有限（仅 2MHz，最大 3mA）。"
+  },
+  "ESP32": {
+    "family": "esp32",
+    "match": ["ESP32-WROOM", "ESP32-WROVER", "ESP32-D0WD", "ESP32-U4WD"],
+    "display": "ESP32 (Xtensa LX6)",
+    "documentation": "Espressif ESP32 series datasheet",
+    "reserved": {
+      "GPIO6": "SPI flash 时钟，禁止作 GPIO",
+      "GPIO7": "SPI flash D0，禁止作 GPIO",
+      "GPIO8": "SPI flash D1，禁止作 GPIO",
+      "GPIO9": "SPI flash D2，禁止作 GPIO",
+      "GPIO10": "SPI flash D3，禁止作 GPIO",
+      "GPIO11": "SPI flash CMD，禁止作 GPIO"
+    },
+    "strapping": {
+      "GPIO0": "BOOT 模式选择，上电时采样",
+      "GPIO2": "启动模式/下载模式相关，上电时采样",
+      "GPIO5": "SDIO 时序/启动配置，上电时采样",
+      "GPIO12": "MTDI，flash 电压选择，上电时采样",
+      "GPIO15": "MTDO，启动日志/配置，上电时采样"
+    },
+    "input_only": ["GPIO34", "GPIO35", "GPIO36", "GPIO37", "GPIO38", "GPIO39"],
+    "flash": ["GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO11"],
+    "adc2": ["GPIO0", "GPIO2", "GPIO4", "GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO25", "GPIO26", "GPIO27"],
+    "notes": "GPIO34-39 仅输入；GPIO6-11 接 SPI flash；ADC2 与 Wi-Fi 共用。"
+  },
+  "ESP32-S3": {
+    "family": "esp32s3",
+    "match": ["ESP32-S3", "ESP32S3"],
+    "display": "ESP32-S3 (Xtensa LX7)",
+    "documentation": "Espressif ESP32-S3 series datasheet",
+    "reserved": {
+      "GPIO26": "SPI0/1 flash 相关，禁止作普通 GPIO（具体以模组为准）",
+      "GPIO27": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO28": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO29": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO30": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO31": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO32": "SPI0/1 flash 相关，禁止作普通 GPIO",
+      "GPIO33": "Octal PSRAM/flash 相关，禁止作普通 GPIO（以模组为准）",
+      "GPIO34": "Octal PSRAM/flash 相关，禁止作普通 GPIO（以模组为准）",
+      "GPIO35": "Octal PSRAM/flash 相关，禁止作普通 GPIO（以模组为准）",
+      "GPIO36": "Octal PSRAM/flash 相关，禁止作普通 GPIO（以模组为准）",
+      "GPIO37": "Octal PSRAM/flash 相关，禁止作普通 GPIO（以模组为准）"
+    },
+    "strapping": {
+      "GPIO0": "BOOT 模式选择，上电时采样",
+      "GPIO3": "JTAG 信号源选择，上电时采样",
+      "GPIO45": "VDD_SPI 电压选择，上电时采样",
+      "GPIO46": "启动模式/ROM 日志，上电时采样"
+    },
+    "input_only": [],
+    "flash": ["GPIO26", "GPIO27", "GPIO28", "GPIO29", "GPIO30", "GPIO31", "GPIO32", "GPIO33", "GPIO34", "GPIO35", "GPIO36", "GPIO37"],
+    "adc2": ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10"],
+    "notes": "ESP32-S3 的 GPIO26-37 常用于 flash/PSRAM；GPIO19/20 为 USB D-/D+；具体以模组型号为准。"
+  },
+  "RP2040": {
+    "family": "rp2040",
+    "match": ["RP2040"],
+    "display": "RP2040 (Dual Cortex-M0+)",
+    "reserved": {},
+    "strapping": {
+      "GPIO1": "BOOTSEL 相关（QSPI_SS），上电时采样"
+    },
+    "input_only": [],
+    "flash": ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6"],
+    "adc2": [],
+    "notes": "GPIO0-6 用于 QSPI flash。"
+  }
+}
