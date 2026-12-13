@@ -222,7 +222,7 @@ python -m boardpact probe demo/board/prompt-badge-4layer \
 
 ![BoardPact 审计报告预览](docs/report-preview.png)
 
-演示视频脚本与分镜见 [docs/demo-video.md](docs/demo-video.md)。
+演示视频脚本与分镜见 [docs/demo-video.md](docs/demo-video.md)；已生成带中文旁白的真实运行录屏 [demo/boardpact-demo.mp4](demo/boardpact-demo.mp4)。
 
 ### 在 CI 中接入
 
