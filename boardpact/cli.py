@@ -229,6 +229,22 @@ def cmd_import_epro2(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_explain(args: argparse.Namespace) -> int:
+    from .model import ModelError, build_prompt, chat
+    report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    try:
+        answer = chat(prompt=build_prompt(report), base_url=args.base_url, model=args.model)
+    except ModelError as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 2
+    if args.output:
+        Path(args.output).write_text(answer + "\n", encoding="utf-8")
+        print(f"模型修复计划已写入：{args.output}")
+    else:
+        _print(answer)
+    return 0
+
+
 def cmd_mcp(args: argparse.Namespace) -> int:
     from .mcp_server import serve
     return serve()
@@ -337,6 +353,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("source", help=".epro2 或 .epru 文件")
     p.add_argument("-o", "--out", help="输出目录（默认与源文件同名 .eprj3）")
     p.set_defaults(func=cmd_import_epro2)
+
+    # explain
+    p = sub.add_parser("explain", help="用 OpenAI 兼容模型把审计报告转成修复计划（可选）")
+    p.add_argument("--report", required=True, help="boardpact JSON 报告")
+    p.add_argument("--base-url", help="OpenAI 兼容 base URL（默认读 BOARDPACT_LLM_BASE_URL）")
+    p.add_argument("--model", help="模型名（默认读 BOARDPACT_LLM_MODEL）")
+    p.add_argument("-o", "--output", help="输出 Markdown 文件")
+    p.set_defaults(func=cmd_explain)
 
     # mcp
     p = sub.add_parser("mcp", help="启动 MCP stdio 服务（供 AI 客户端调用）")

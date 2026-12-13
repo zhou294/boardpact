@@ -136,7 +136,20 @@ boardpact gen-header --contract .boardpact/contract.json -o firmware/src/board_p
 
 这相当于给 AI 编程助手装了一份**可执行的硬件记忆**。
 
-### 4.7 MCP 服务
+### 4.7 模型接入与多模型验证（可选）
+
+BoardPact 的审计核心是确定性的，不依赖模型；`boardpact explain` 可把 JSON 审计报告交给任意 OpenAI 兼容模型，生成「修复优先级 + 修改位置 + 复测命令」：
+
+```bash
+set BOARDPACT_LLM_BASE_URL=https://api.deepseek.com/v1
+set BOARDPACT_LLM_API_KEY=<your-key>
+set BOARDPACT_LLM_MODEL=deepseek-chat
+python -m boardpact explain --report demo/report.json -o demo/repair-plan.md
+```
+
+模型只负责解释，**不参与通过/失败判定**。详细测试样例、厂商验证记录模板见 [docs/model-validation.md](docs/model-validation.md)。
+
+### 4.8 MCP 服务
 
 ```bash
 boardpact mcp
@@ -291,7 +304,7 @@ boardpact/
 │   └── data/mcus.json  # MCU 规则库（可扩展）
 ├── skills/boardpact/SKILL.md   # Agent Skill
 ├── demo/               # 真实工程 + 预埋错误固件 + 修复对照
-├── tests/              # unittest（11 项，离线可跑）
+├── tests/              # unittest（12 项，离线可跑）
 └── pyproject.toml
 ```
 
