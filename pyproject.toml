@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boardpact"
+version = "0.1.0"
+description = "BoardPact 板约 — 嘉立创EDA .eprj3 板级契约与嵌入式固件一致性审计"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "BoardPact contributors" }]
+keywords = ["easyeda", "lceda", "eprj3", "embedded", "firmware", "hardware", "agent", "skill"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Embedded Systems",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.scripts]
+boardpact = "boardpact.cli:main"
+
+[tool.setuptools]
+packages = ["boardpact"]
+
+[tool.setuptools.package-data]
+boardpact = ["data/*.json"]
