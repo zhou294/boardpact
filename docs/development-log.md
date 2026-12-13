@@ -4,6 +4,8 @@
 
 ## 提交记录
 
+- 2026-12-13 22:01:58 +0800  b0f6591  docs: set intended GitHub repository to gopsc/boardpact
+- 2026-12-13 21:59:05 +0800  8e80861  docs: refresh development log
 - 2026-12-13 21:58:47 +0800  72c6875  docs: align competition copy with acceptance cases
 - 2026-12-13 21:57:59 +0800  cd929de  docs: refresh development log
 - 2026-12-13 21:57:50 +0800  d8d8b93  docs: add target acceptance table, runnable cases and video script
